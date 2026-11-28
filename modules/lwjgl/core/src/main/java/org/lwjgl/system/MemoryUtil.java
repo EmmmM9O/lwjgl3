@@ -1816,44 +1816,44 @@ public final class MemoryUtil {
         }
     }
 
-    public static boolean memGetBoolean(long ptr) { return MemoryAccessJNI.getByte(ptr) != 0; }
-    public static byte memGetByte(long ptr)       { return MemoryAccessJNI.getByte(ptr); }
-    public static short memGetShort(long ptr)     { return UNSAFE.getShort(null, ptr); }
-    public static int memGetInt(long ptr)         { return UNSAFE.getInt(null, ptr); }
-    public static long memGetLong(long ptr)       { return UNSAFE.getLong(null, ptr); }
-    public static float memGetFloat(long ptr)     { return UNSAFE.getFloat(null, ptr); }
-    public static double memGetDouble(long ptr)   { return UNSAFE.getDouble(null, ptr); }
+    public static boolean memGetBoolean(long ptr) { return UNSAFE.getByte(ptr) != 0; }
+    public static byte memGetByte(long ptr)       { return UNSAFE.getByte(ptr); }
+    public static short memGetShort(long ptr)     { return UNSAFE.getShort(ptr); }
+    public static int memGetInt(long ptr)         { return UNSAFE.getInt(ptr); }
+    public static long memGetLong(long ptr)       { return UNSAFE.getLong(ptr); }
+    public static float memGetFloat(long ptr)     { return UNSAFE.getFloat(ptr); }
+    public static double memGetDouble(long ptr)   { return UNSAFE.getDouble(ptr); }
     public static long memGetCLong(long ptr) {
         return CLONG_SIZE == 8
-            ? UNSAFE.getLong(null, ptr)
-            : UNSAFE.getInt(null, ptr);
+            ? UNSAFE.getLong(ptr)
+            : UNSAFE.getInt(ptr);
     }
 
     public static long memGetAddress(long ptr) {
         return BITS64
-            ? UNSAFE.getLong(null, ptr)
-            : UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL;
+            ? UNSAFE.getLong(ptr)
+            : UNSAFE.getInt(ptr) & 0xFFFF_FFFFL;
     }
 
-    public static void memPutByte(long ptr, byte value)     { UNSAFE.putByte(null, ptr, value); }
-    public static void memPutShort(long ptr, short value)   { UNSAFE.putShort(null, ptr, value); }
-    public static void memPutInt(long ptr, int value)       { UNSAFE.putInt(null, ptr, value); }
-    public static void memPutLong(long ptr, long value)     { UNSAFE.putLong(null, ptr, value); }
-    public static void memPutFloat(long ptr, float value)   { UNSAFE.putFloat(null, ptr, value); }
-    public static void memPutDouble(long ptr, double value) { UNSAFE.putDouble(null, ptr, value); }
+    public static void memPutByte(long ptr, byte value)     { UNSAFE.putByte(ptr, value); }
+    public static void memPutShort(long ptr, short value)   { UNSAFE.putShort(ptr, value); }
+    public static void memPutInt(long ptr, int value)       { UNSAFE.putInt(ptr, value); }
+    public static void memPutLong(long ptr, long value)     { UNSAFE.putLong(ptr, value); }
+    public static void memPutFloat(long ptr, float value)   { UNSAFE.putFloat(ptr, value); }
+    public static void memPutDouble(long ptr, double value) { UNSAFE.putDouble(ptr, value); }
     public static void memPutCLong(long ptr, long value) {
         if (CLONG_SIZE == 8) {
-            UNSAFE.putLong(null, ptr, value);
+            UNSAFE.putLong(ptr, value);
         } else {
-            UNSAFE.putInt(null, ptr, (int)value);
+            UNSAFE.putInt(ptr, (int)value);
         }
     }
 
     public static void memPutAddress(long ptr, long value) {
         if (BITS64) {
-            UNSAFE.putLong(null, ptr, value);
+            UNSAFE.putLong(ptr, value);
         } else {
-            UNSAFE.putInt(null, ptr, (int)value);
+            UNSAFE.putInt(ptr, (int)value);
         }
     }
 
